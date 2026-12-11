@@ -30,6 +30,13 @@ type CategoryPort interface {
 	ListCategories(ctx context.Context) ([]domain.Category, error)
 }
 
+// ProductPort อ่านและเพิ่มสินค้า (เพิ่มในคลิป 5.3–5.4 และ 5.9)
+type ProductPort interface {
+	ListProducts(ctx context.Context, f domain.ProductFilter) ([]domain.Product, int, error)
+	ListFeaturedProducts(ctx context.Context) ([]domain.Product, error)
+	GetProductBySlug(ctx context.Context, slug string) (domain.Product, error)
+}
+
 // OrderPort อ่านคำสั่งซื้อ
 type OrderPort interface {
 	ListAllOrders(ctx context.Context) ([]domain.AdminOrder, error)
@@ -40,6 +47,7 @@ type ServicePort interface {
 	HealthPort
 	AuthPort
 	CategoryPort
+	ProductPort
 	OrderPort
 }
 

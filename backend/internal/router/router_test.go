@@ -57,6 +57,7 @@ type fakeService struct {
 	fakeAuth
 	fakeOrders
 	handler.CategoryPort
+	handler.ProductPort
 }
 
 // fakeTokens รับ token เป็นชื่อ role ตรง ๆ เช่น "admin" หรือ "customer"
@@ -124,7 +125,7 @@ func TestHealthzDatabaseDown(t *testing.T) {
 
 func TestUnknownAPIReturns404JSON(t *testing.T) {
 	app := newApp(nil)
-	req := httptest.NewRequest("GET", "/api/products/doi-chang-arabica", nil)
+	req := httptest.NewRequest("GET", "/api/wishlist", nil)
 	req.Header.Set("Origin", "http://localhost:3000")
 	res, err := app.Test(req)
 	if err != nil {
@@ -140,7 +141,7 @@ func TestUnknownAPIReturns404JSON(t *testing.T) {
 	if err := json.NewDecoder(res.Body).Decode(&body); err != nil {
 		t.Fatal(err)
 	}
-	if body.Error.Code != "not_found" || body.Error.Message != "ยังไม่มีเส้นนี้: GET /api/products/doi-chang-arabica" {
+	if body.Error.Code != "not_found" || body.Error.Message != "ยังไม่มีเส้นนี้: GET /api/wishlist" {
 		t.Fatalf("unexpected 404 body %+v", body)
 	}
 }

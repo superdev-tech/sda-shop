@@ -10,7 +10,7 @@ import (
 
 // Mount ผูก route ทั้งหมดเข้ากับ Fiber app ที่ main.go สร้างไว้
 //
-// เส้นที่ยังไม่ได้เขียน (เช่น GET /api/products/:slug) จะตกไปที่ notFound ตอบ 404
+// เส้นที่ไม่มีในรายการนี้จะตกไปที่ notFound ตอบ 404
 func (a *Adapter) Mount(app *fiber.App) {
 	h := a.ports.HandlerLayer
 	tokens := a.ports.Tokens
@@ -25,6 +25,10 @@ func (a *Adapter) Mount(app *fiber.App) {
 
 	// หน้าร้าน (public)
 	api.Get("/categories", h.ListCategories)
+	api.Get("/products", h.ListProducts)
+	// featured ต้องมาก่อน :product_slug ไม่อย่างนั้น Fiber จะจับคำว่า featured เป็น slug
+	api.Get("/products/featured", h.ListFeaturedProducts)
+	api.Get("/products/:product_slug", h.GetProduct)
 
 	// หลังร้าน (admin เท่านั้น)
 	admin := api.Group("/admin", RequireAuth(tokens), RequireRole("admin"))
