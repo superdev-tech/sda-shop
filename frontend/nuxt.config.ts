@@ -23,9 +23,19 @@ export default defineNuxtConfig({
     },
   },
 
+  // คลิป 7.5: บน production หน้าเว็บกับ API อยู่โดเมนเดียวกัน (ไม่ต้องตั้ง CORS)
+  // ตั้ง API_PROXY_TARGET เป็น URL ของ backend ตอน build แล้ว /api/** จะถูกส่งต่อไปที่ backend
+  // ทั้งบนเครื่องและบน Vercel ตัวที่ส่งต่อคือ server ของ Nuxt (Nitro) ที่ build มาพร้อมหน้าเว็บ
+  // ใช้คู่กับ NUXT_PUBLIC_API_BASE=/ ให้หน้าเว็บเรียก /api แบบ path เดียวกัน
+  nitro: {
+    routeRules: process.env.API_PROXY_TARGET
+      ? { '/api/**': { proxy: `${process.env.API_PROXY_TARGET.replace(/\/$/, '')}/api/**` } }
+      : {},
+  },
+
   runtimeConfig: {
     public: {
-      // เปลี่ยนได้ด้วย env NUXT_PUBLIC_API_BASE (ใช้ตอน deploy บน Vercel ในโมดูล 5)
+      // เปลี่ยนได้ด้วย env NUXT_PUBLIC_API_BASE · บน production ตั้งเป็น / (เรียก /api ผ่าน proxy ข้างบน)
       apiBase: 'http://localhost:8080',
     },
   },

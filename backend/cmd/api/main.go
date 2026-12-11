@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/logger"
@@ -21,6 +22,9 @@ import (
 	"github.com/superdev-tech/sda-shop/backend/internal/service"
 	"github.com/superdev-tech/sda-shop/backend/internal/storage"
 )
+
+// shutdownTimeout เวลาที่ให้ request ที่ค้างทำให้เสร็จตอนปิด ต้องน้อยกว่าเวลาที่ระบบรอก่อนส่ง SIGKILL
+const shutdownTimeout = 5 * time.Second
 
 func main() {
 	if err := run(); err != nil {
@@ -72,9 +76,16 @@ func run() error {
 	app.Use(router.CORS(cfg.FrontendOrigin))
 	routerLayer.Mount(app)
 
+	// graceful shutdown (คลิป 7.3): goroutine นี้รอสัญญาณ SIGINT (Ctrl+C) หรือ SIGTERM
+	// (Vercel / docker stop) แล้วหยุดรับ request ใหม่ ให้ request ที่ค้างอยู่ทำจนเสร็จ
+	// แต่รอไม่เกิน shutdownTimeout เพราะถ้าช้ากว่าที่ระบบรอ (docker stop 10 วินาที,
+	// Vercel ราว 30 วินาที) จะโดน SIGKILL ซึ่งดักไม่ได้ request ที่ค้างจะขาดกลางทาง
 	go func() {
 		<-ctx.Done()
-		_ = app.Shutdown()
+		fmt.Printf("ได้รับสัญญาณปิด กำลังปิด backend (รอ request ที่ค้างไม่เกิน %s)\n", shutdownTimeout)
+		if err := app.ShutdownWithTimeout(shutdownTimeout); err != nil {
+			fmt.Fprintln(os.Stderr, "ปิดไม่ทันเวลา:", err)
+		}
 	}()
 
 	// เปิด port ก่อน แล้วค่อยบอกว่าพร้อม จะได้ไม่ขึ้นว่าพร้อมทั้งที่ port ถูกใช้อยู่

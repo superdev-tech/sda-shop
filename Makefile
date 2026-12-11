@@ -3,7 +3,7 @@
 # จึงใช้เฉพาะรูปแบบ cd โฟลเดอร์ && คำสั่ง และ @echo ที่ไม่มีเครื่องหมายคำพูดหรือวงเล็บ
 # (cmd.exe จะพิมพ์เครื่องหมายคำพูดออกมาด้วย ส่วน sh จะ error ถ้ามีวงเล็บ)
 
-.PHONY: help setup dev dev-fe dev-be db-migrate db-seed test fmt
+.PHONY: help setup dev dev-fe dev-be db-migrate db-seed test fmt docker-build docker-run
 
 help:
 	@echo คำสั่งที่ใช้ได้ - พิมพ์ make ตามด้วยชื่อคำสั่ง
@@ -16,6 +16,8 @@ help:
 	@echo db-seed    - ใส่ข้อมูลตัวอย่างซ้ำ รันกี่ครั้งก็ได้
 	@echo test       - รัน test ของ backend
 	@echo fmt        - จัดรูปแบบโค้ด Go
+	@echo docker-build - สร้าง image ของ backend จาก backend/Dockerfile
+	@echo docker-run   - รัน image ของ backend ที่ port 8080 ใช้ค่าจาก .env
 
 setup:
 	cd frontend && npm install
@@ -41,3 +43,9 @@ test:
 
 fmt:
 	cd backend && go fmt ./...
+
+docker-build:
+	docker build -t sda-shop-api ./backend
+
+docker-run:
+	docker run --rm -p 8080:8080 --env-file .env sda-shop-api
