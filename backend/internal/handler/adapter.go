@@ -45,9 +45,12 @@ type CartPort interface {
 	RemoveCartItem(ctx context.Context, userID, productID int64) error
 }
 
-// OrderPort อ่านคำสั่งซื้อ
+// OrderPort อ่านและเขียนคำสั่งซื้อ
 type OrderPort interface {
 	ListAllOrders(ctx context.Context) ([]domain.AdminOrder, error)
+	CreateOrder(ctx context.Context, userID int64) (domain.Order, error)
+	ListMyOrders(ctx context.Context, userID int64) ([]domain.Order, error)
+	GetMyOrder(ctx context.Context, userID, orderID int64) (domain.Order, error)
 }
 
 // ServicePort รวมทุกเรื่องที่ service ทำให้ได้ไว้ในร่องเดียว

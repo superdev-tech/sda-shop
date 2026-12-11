@@ -2,6 +2,16 @@ package domain
 
 import "time"
 
+// สถานะของคำสั่งซื้อ ตรงกับ CHECK ในตาราง orders
+// เดินตามลำดับ pending → paid → shipped → completed หรือถูก cancelled
+const (
+	OrderPending   = "pending"
+	OrderPaid      = "paid"
+	OrderShipped   = "shipped"
+	OrderCompleted = "completed"
+	OrderCancelled = "cancelled"
+)
+
 // Order คือคำสั่งซื้อหนึ่งใบ เงินเก็บเป็นสตางค์ เช่น 640 บาท = 64000
 type Order struct {
 	ID          int64       `json:"id"`

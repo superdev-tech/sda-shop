@@ -47,9 +47,12 @@ type CartPort interface {
 	RemoveCartItem(ctx context.Context, userID, productID int64) error
 }
 
-// OrderPort อ่านคำสั่งซื้อ
+// OrderPort อ่านและเขียนคำสั่งซื้อ
 type OrderPort interface {
 	ListAllOrders(ctx context.Context) ([]domain.AdminOrder, error)
+	CreateOrder(ctx context.Context, o domain.Order) (domain.Order, error)
+	ListOrdersByUser(ctx context.Context, userID int64) ([]domain.Order, error)
+	FindOrderByID(ctx context.Context, id int64) (domain.Order, error)
 }
 
 // TokenPort ออก token ให้ผู้ใช้ที่ login ผ่าน (auth.TokenMaker จาก kernel ทำได้)

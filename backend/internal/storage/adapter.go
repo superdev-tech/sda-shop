@@ -19,6 +19,8 @@ type DBPort interface {
 	QueryRow(ctx context.Context, sql string, args ...any) pgx.Row
 	// Exec รัน SQL ที่ไม่คืนแถว (UPDATE / DELETE) แล้วบอกว่าโดนกี่แถว (เพิ่มในคลิป 5.5)
 	Exec(ctx context.Context, sql string, args ...any) (pgconn.CommandTag, error)
+	// Begin เปิด transaction ให้หลายคำสั่งสำเร็จพร้อมกันหรือไม่เกิดเลย (เพิ่มในคลิป 5.7)
+	Begin(ctx context.Context) (pgx.Tx, error)
 }
 
 // 2. Ports: รวมทุก port ของชั้นนี้ไว้ในที่เดียว

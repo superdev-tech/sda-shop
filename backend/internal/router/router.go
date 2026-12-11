@@ -37,6 +37,11 @@ func (a *Adapter) Mount(app *fiber.App) {
 	cart.Patch("/items/:product_id", h.UpdateCartItem)
 	cart.Delete("/items/:product_id", h.RemoveCartItem)
 
+	orders := api.Group("/orders", RequireAuth(tokens))
+	orders.Post("/", h.CreateOrder)
+	orders.Get("/", h.ListMyOrders)
+	orders.Get("/:order_id", h.GetMyOrder)
+
 	// หลังร้าน (admin เท่านั้น)
 	admin := api.Group("/admin", RequireAuth(tokens), RequireRole("admin"))
 	admin.Get("/orders", h.ListAllOrders)

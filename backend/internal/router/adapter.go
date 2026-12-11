@@ -38,6 +38,11 @@ type HandlerPort interface {
 	UpdateCartItem(c *fiber.Ctx) error
 	RemoveCartItem(c *fiber.Ctx) error
 
+	// คำสั่งซื้อ (คลิป 5.7–5.8)
+	CreateOrder(c *fiber.Ctx) error
+	ListMyOrders(c *fiber.Ctx) error
+	GetMyOrder(c *fiber.Ctx) error
+
 	// หลังร้าน (15 มีให้ตั้งแต่ start-m5 · 16–17 คลิป 5.9)
 	ListAllOrders(c *fiber.Ctx) error
 }
