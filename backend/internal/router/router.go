@@ -23,6 +23,10 @@ func (a *Adapter) Mount(app *fiber.App) {
 	api.Post("/auth/login", h.Login)
 	api.Get("/me", RequireAuth(tokens), h.Me)
 
+	// หน้าร้าน (public)
+	api.Get("/categories", h.ListCategories)
+
+	// หลังร้าน (admin เท่านั้น)
 	admin := api.Group("/admin", RequireAuth(tokens), RequireRole("admin"))
 	admin.Get("/orders", h.ListAllOrders)
 

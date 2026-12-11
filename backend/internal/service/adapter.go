@@ -8,7 +8,8 @@ import (
 
 // ---- ตัวต่อเลโก้ของชั้น service ----
 // ทุกชั้นเขียนไฟล์นี้แบบเดียวกัน: port → Ports → Adapter → New
-// ส่วนตุ่ม (public method) แยกไว้ตามเรื่องในไฟล์ health.go, auth.go, order.go
+// ส่วนตุ่ม (public method) แยกไว้ตามเรื่องในไฟล์ health.go, auth.go, category.go,
+// product.go, cart.go, order.go
 
 // 1. port: สิ่งที่ service ต้องใช้จากข้างนอก แยกเป็นเรื่อง ๆ
 // service เป็นคนเรียก จึงเป็นคนกำหนดหน้าตาของ port (ไม่ใช่ storage)
@@ -25,6 +26,11 @@ type UserPort interface {
 	FindUserByID(ctx context.Context, id int64) (domain.User, error)
 }
 
+// CategoryPort อ่านหมวดหมู่ (เพิ่มในคลิป 5.2)
+type CategoryPort interface {
+	ListCategories(ctx context.Context) ([]domain.Category, error)
+}
+
 // OrderPort อ่านคำสั่งซื้อ
 type OrderPort interface {
 	ListAllOrders(ctx context.Context) ([]domain.AdminOrder, error)
@@ -35,10 +41,11 @@ type TokenPort interface {
 	Issue(userID int64, role string) (string, error)
 }
 
-// StoragePort รวมสามเรื่องที่ storage ทำให้ได้ไว้ในร่องเดียว
+// StoragePort รวมทุกเรื่องที่ storage ทำให้ได้ไว้ในร่องเดียว
 type StoragePort interface {
 	SettingPort
 	UserPort
+	CategoryPort
 	OrderPort
 }
 

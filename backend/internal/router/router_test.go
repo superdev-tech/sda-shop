@@ -40,17 +40,23 @@ func (fakeAuth) Me(_ context.Context, id int64) (domain.User, error) {
 	return domain.User{ID: id, Email: "somchai@example.com", Role: "customer"}, nil
 }
 
-type fakeOrders struct{}
+type fakeOrders struct {
+	// ฝัง port ทั้งก้อนไว้ ให้ fake นี้เสียบร่องได้ครบทุก method
+	// เรื่องที่ test นี้ไม่ได้ใช้เป็น nil ถ้าเผลอเรียกจะ panic ทันที (รู้ตัวเร็ว)
+	handler.OrderPort
+}
 
 func (fakeOrders) ListAllOrders(context.Context) ([]domain.AdminOrder, error) {
 	return []domain.AdminOrder{}, nil
 }
 
-// fakeService ประกอบ fake สามเรื่องเป็นชิ้นเดียว ให้เสียบร่อง ServiceLayer ได้
+// fakeService ประกอบ fake หลายเรื่องเป็นชิ้นเดียว ให้เสียบร่อง ServiceLayer ได้
+// หน้าร้านกับตะกร้ายังไม่มี test ที่นี่ จึงฝัง port เปล่าไว้ให้ครบร่อง
 type fakeService struct {
 	fakeHealth
 	fakeAuth
 	fakeOrders
+	handler.CategoryPort
 }
 
 // fakeTokens รับ token เป็นชื่อ role ตรง ๆ เช่น "admin" หรือ "customer"

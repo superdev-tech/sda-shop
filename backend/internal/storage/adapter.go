@@ -8,7 +8,8 @@ import (
 
 // ---- ตัวต่อเลโก้ของชั้น storage ----
 // ทุกชั้นเขียนไฟล์นี้แบบเดียวกัน: port → Ports → Adapter → New
-// ส่วนตุ่ม (public method) แยกไว้ตามเรื่องในไฟล์ setting.go, user.go, order.go
+// ส่วนตุ่ม (public method) แยกไว้ตามเรื่องในไฟล์ setting.go, user.go, category.go,
+// product.go, cart.go, order.go
 
 // 1. port: สิ่งที่ storage ต้องใช้จากข้างนอก คือฐานข้อมูลที่รับ SQL ได้
 // *pgxpool.Pool จาก kernel/database มีเมธอดครบ จึงเสียบได้เลย

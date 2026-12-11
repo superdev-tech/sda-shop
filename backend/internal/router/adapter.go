@@ -17,11 +17,19 @@ import (
 // router เป็นคนเรียก จึงเป็นคนกำหนดหน้าตาของ port
 
 // HandlerPort คือ handler ที่ router ต้องผูกกับ route (handler.Adapter ทำได้)
+// ทุกเส้นใน Mount ต้องมีตุ่มที่นี่ (เส้นใหม่ = เพิ่ม method ที่นี่ 1 บรรทัด)
 type HandlerPort interface {
 	GetHealth(c *fiber.Ctx) error
+
+	// สมาชิก (มีให้ตั้งแต่ start-m5)
 	Register(c *fiber.Ctx) error
 	Login(c *fiber.Ctx) error
 	Me(c *fiber.Ctx) error
+
+	// หน้าร้าน (คลิป 5.2–5.4)
+	ListCategories(c *fiber.Ctx) error
+
+	// หลังร้าน (15 มีให้ตั้งแต่ start-m5 · 16–17 คลิป 5.9)
 	ListAllOrders(c *fiber.Ctx) error
 }
 
