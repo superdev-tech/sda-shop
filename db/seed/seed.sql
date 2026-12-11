@@ -30,3 +30,72 @@ ON CONFLICT (slug) DO NOTHING;
 INSERT INTO users (email, password_hash, name, role) VALUES
     ('admin@sda-shop.dev', '$2a$10$5taLnOO98veWS5Ek.N/aQ.cLdv2PFlBU77AGxN2xXA5Ox63XRoPYy', 'แอดมินร้าน', 'admin')
 ON CONFLICT (email) DO NOTHING;
+
+-- ---------------------------------------------------------------------------
+-- ข้อมูลตัวอย่างสำหรับโมดูล 5 (คำสั่งซื้อและหลังร้าน)
+-- ทำให้เส้นหลังร้านมีของให้เห็นตั้งแต่รันครั้งแรก และมีครบทุกกรณีที่ใช้สอน
+--
+--   ลูกค้าตัวอย่าง 2 คน รหัสผ่าน password1234 ทั้งคู่
+--     malee@example.com  คำสั่งซื้อ 3 ใบ (completed, shipped, cancelled)
+--     napa@example.com   คำสั่งซื้อ 2 ใบ (paid, pending)
+--   ไม่ใส่ somchai@example.com เพราะ Bruno เส้น 05 สมัครด้วยอีเมลนี้และต้องได้ 201
+--   ตะกร้าและคำสั่งซื้อของ somchai จึงเริ่มว่าง แล้วค่อยเกิดจาก Bruno เส้น 09 และ 12
+--   คำสั่งซื้อรวม 5 ใบ ครบทั้ง 5 สถานะ ให้หน้าหลังร้านเห็นทุกป้าย
+--   ใบที่ completed ของ malee ซื้อกาแฟดอยช้างตอน 290 บาท (ตอนนี้ 320 บาท)
+--     ไว้ชี้ว่าคำสั่งซื้อเก็บราคา ณ วันที่สั่ง ไม่เปลี่ยนตามราคาใหม่
+--   คำสั่งซื้อของคนอื่นไว้ลองเปิดด้วย token ของ somchai (ต้องได้ 404)
+--   สินค้าที่ใช้ทดสอบสต็อก: แก้วเซรามิกลายช้าง (stock 0)
+--
+-- รันซ้ำได้: ผู้ใช้ใช้ ON CONFLICT DO NOTHING
+-- คำสั่งซื้อจะใส่ให้เฉพาะลูกค้าที่ยังไม่มีคำสั่งซื้อเลย จึงไม่เพิ่มซ้ำทุกครั้งที่รัน
+-- ---------------------------------------------------------------------------
+
+INSERT INTO users (email, password_hash, name, role) VALUES
+    ('malee@example.com', '$2a$10$IL1of9qI40LremJCzlALo.kxK8aGoBychGK6jM9zIK6DJsIPY7/62', 'มาลี ศรีสุข', 'customer'),
+    ('napa@example.com',  '$2a$10$IL1of9qI40LremJCzlALo.kxK8aGoBychGK6jM9zIK6DJsIPY7/62', 'นภา ใจงาม',  'customer')
+ON CONFLICT (email) DO NOTHING;
+
+-- คำสั่งซื้อตัวอย่าง: หนึ่งแถวใน items = สินค้าหนึ่งบรรทัด (ref บอกว่าอยู่ใบไหน)
+-- ยอดรวมของแต่ละใบคำนวณจาก items เอง จึงตรงกันเสมอ
+WITH sample_orders (ref, email, status, days_ago) AS (
+    VALUES
+        (1, 'malee@example.com', 'completed', 14),
+        (2, 'malee@example.com', 'cancelled',  7),
+        (3, 'malee@example.com', 'shipped',    3),
+        (4, 'napa@example.com',  'paid',       2),
+        (5, 'napa@example.com',  'pending',    1)
+),
+sample_items (ref, slug, price_satang, quantity) AS (
+    VALUES
+        (1, 'doi-chang-arabica',   29000, 1),  -- ราคาตอนสั่ง 290 บาท (ปัจจุบัน 320 บาท)
+        (1, 'paper-filter',         7900, 2),
+        (2, 'chiang-rai-espresso', 45000, 1),
+        (3, 'durian-chips',        19900, 1),
+        (4, 'jasmine-green-tea',   12900, 2),
+        (5, 'drip-kettle',         69000, 1),
+        (5, 'ceramic-mug',         25000, 2)
+),
+-- ใส่ให้เฉพาะลูกค้าที่ยังไม่มีคำสั่งซื้อ
+todo AS (
+    SELECT so.ref, u.id AS user_id, so.status, so.days_ago
+    FROM sample_orders so
+    JOIN users u ON u.email = so.email
+    WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.user_id = u.id)
+),
+new_orders AS (
+    INSERT INTO orders (user_id, status, total_satang, created_at, updated_at)
+    SELECT t.user_id, t.status,
+           (SELECT sum(si.price_satang * si.quantity) FROM sample_items si WHERE si.ref = t.ref),
+           now() - make_interval(days => t.days_ago),
+           now() - make_interval(days => t.days_ago)
+    FROM todo t
+    ORDER BY t.days_ago DESC
+    RETURNING id, user_id, created_at
+)
+INSERT INTO order_items (order_id, product_id, product_name, price_satang, quantity)
+SELECT n.id, p.id, p.name, si.price_satang, si.quantity
+FROM new_orders n
+JOIN todo t ON t.user_id = n.user_id
+           AND n.created_at = now() - make_interval(days => t.days_ago)
+JOIN sample_items si ON si.ref = t.ref
+JOIN products p ON p.slug = si.slug;

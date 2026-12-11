@@ -113,11 +113,14 @@ func seed(ctx context.Context, pool *pgxpool.Pool, file string) error {
 		return fmt.Errorf("ใส่ข้อมูลตัวอย่างไม่ผ่าน: %w", err)
 	}
 
-	var products, categories, admins int
+	var products, categories, admins, customers, orders int
 	_ = pool.QueryRow(ctx, `SELECT
 		(SELECT count(*) FROM products),
 		(SELECT count(*) FROM categories),
-		(SELECT count(*) FROM users WHERE role = 'admin')`).Scan(&products, &categories, &admins)
-	fmt.Printf("ข้อมูลตัวอย่างพร้อม: สินค้า %d ชิ้น, หมวดหมู่ %d หมวด, admin %d คน\n", products, categories, admins)
+		(SELECT count(*) FROM users WHERE role = 'admin'),
+		(SELECT count(*) FROM users WHERE role = 'customer'),
+		(SELECT count(*) FROM orders)`).Scan(&products, &categories, &admins, &customers, &orders)
+	fmt.Printf("ข้อมูลตัวอย่างพร้อม: สินค้า %d ชิ้น, หมวดหมู่ %d หมวด, admin %d คน, ลูกค้า %d คน, คำสั่งซื้อ %d ใบ\n",
+		products, categories, admins, customers, orders)
 	return nil
 }
