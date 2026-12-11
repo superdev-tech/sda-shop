@@ -12,15 +12,16 @@ import (
 
 // CORS อนุญาตให้หน้าเว็บจาก frontendOrigin เรียก API ได้ main.go เป็นคนเสียบเข้า app
 //
-// ตั้งค่าแบบแคบไว้ก่อน: อนุญาตเฉพาะ GET/HEAD และ header Accept
-// request ที่ส่ง JSON (Content-Type: application/json), มี Authorization
-// หรือใช้ PATCH/DELETE จะติด CORS preflight ในเบราว์เซอร์
-// ซึ่งเราจะมาแก้กันในคลิป 6.3 (ตอนต่อหน้าเว็บจริง)
+// คลิป 6.3: หน้าเว็บส่ง JSON (Content-Type: application/json), แนบ token (Authorization)
+// และใช้ POST/PATCH/DELETE ซึ่งทำให้เบราว์เซอร์ถามก่อนด้วย OPTIONS (preflight)
+// จึงต้องบอกให้ครบทั้ง method และ header ที่หน้าเว็บใช้
+// ส่วน origin ยังอนุญาตเฉพาะหน้าเว็บของเรา (FRONTEND_ORIGIN) ไม่เปิดเป็น *
 func CORS(frontendOrigin string) fiber.Handler {
 	return cors.New(cors.Config{
 		AllowOrigins: frontendOrigin,
-		AllowMethods: "GET,HEAD",
-		AllowHeaders: "Accept",
+		AllowMethods: "GET,HEAD,POST,PATCH,DELETE",
+		AllowHeaders: "Accept,Content-Type,Authorization",
+		MaxAge:       600, // จำผล preflight ไว้ 10 นาที ไม่ต้องถามซ้ำทุก request
 	})
 }
 
