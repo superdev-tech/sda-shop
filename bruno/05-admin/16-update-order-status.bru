@@ -5,13 +5,13 @@ meta {
 }
 
 patch {
-  url: {{baseUrl}}/api/admin/orders/:id/status
+  url: {{baseUrl}}/api/admin/orders/:order_id/status
   body: json
   auth: bearer
 }
 
 params:path {
-  id: {{orderId}}
+  order_id: {{orderId}}
 }
 
 auth:bearer {
@@ -30,7 +30,7 @@ assert {
 }
 
 docs {
-  ## PATCH /api/admin/orders/:id/status
+  ## PATCH /api/admin/orders/:order_id/status
 
   ช่องเลือกสถานะในหน้าหลังร้าน · admin
 

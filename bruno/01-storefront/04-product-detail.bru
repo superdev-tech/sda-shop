@@ -5,13 +5,13 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/api/products/:slug
+  url: {{baseUrl}}/api/products/:product_slug
   body: none
   auth: none
 }
 
 params:path {
-  slug: doi-chang-arabica
+  product_slug: doi-chang-arabica
 }
 
 assert {
@@ -20,7 +20,7 @@ assert {
 }
 
 docs {
-  ## GET /api/products/:slug
+  ## GET /api/products/:product_slug
 
   หน้ารายละเอียดสินค้า `/products/doi-chang-arabica` · public
 

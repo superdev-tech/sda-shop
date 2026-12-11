@@ -21,13 +21,13 @@ const orders = useApiData(() => request<List<Order>>('/api/orders'), [], () => (
   >
     <div class="card">
       <table class="table">
-        <thead><tr><th>เลขที่</th><th>วันที่</th><th>สถานะ</th><th>ยอดรวม</th></tr></thead>
+        <thead><tr><th>เลขที่</th><th>วันที่</th><th>สถานะ</th><th class="num">ยอดรวม</th></tr></thead>
         <tbody>
           <tr v-for="o in orders.data.value?.data" :key="o.id">
             <td><NuxtLink :to="`/orders/${o.id}`">#{{ o.id }}</NuxtLink></td>
             <td>{{ formatDate(o.created_at) }}</td>
-            <td><span class="badge">{{ ORDER_STATUS_LABEL[o.status] }}</span></td>
-            <td>{{ formatBaht(o.total_satang) }}</td>
+            <td><span class="badge" :class="`status-${o.status}`">{{ ORDER_STATUS_LABEL[o.status] }}</span></td>
+            <td class="num">{{ formatBaht(o.total_satang) }}</td>
           </tr>
         </tbody>
       </table>

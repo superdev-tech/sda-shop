@@ -36,10 +36,15 @@ function go(query: Record<string, string | number | undefined>) {
 </script>
 
 <template>
-  <h1>สินค้าทั้งหมด</h1>
+  <div class="page-head">
+    <h1>สินค้าทั้งหมด</h1>
+    <span v-if="products.data.value?.meta && !products.placeholder.value" class="muted">
+      {{ q ? `ผลค้นหา “${q}” · ` : '' }}{{ products.data.value.meta.total }} รายการ
+    </span>
+  </div>
 
   <form class="toolbar" @submit.prevent="go({ q: search || undefined, page: 1 })">
-    <input v-model="search" type="search" placeholder="ค้นหาสินค้า…" />
+    <input v-model="search" type="search" class="search" placeholder="ค้นหาสินค้า…" />
     <button class="btn" type="submit">ค้นหา</button>
   </form>
 
@@ -54,6 +59,7 @@ function go(query: Record<string, string | number | undefined>) {
       :class="{ active: category === c.slug }"
       @click="go({ category: c.slug, page: 1 })"
     >
+      <img :src="categoryImage(c.slug)" alt="" />
       {{ c.name }}
     </button>
   </div>

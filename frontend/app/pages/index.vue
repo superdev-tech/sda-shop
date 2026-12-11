@@ -17,12 +17,24 @@ const categories = useApiData(() => request<List<Category>>('/api/categories'), 
 
 <template>
   <section class="hero">
-    <h1>ของดีจากทั่วไทย ส่งถึงบ้าน</h1>
-    <p class="muted">กาแฟ ชา ขนม และอุปกรณ์ คัดมาให้แล้ว</p>
-    <NuxtLink to="/products" class="btn">ดูสินค้าทั้งหมด</NuxtLink>
+    <div>
+      <h1><BrandLogo /></h1>
+      <p>ของดีจากทั่วไทย ส่งถึงบ้าน<br />กาแฟ ชา ขนม และอุปกรณ์ คัดมาให้แล้ว</p>
+      <NuxtLink to="/products" class="btn">ช้อปเลย ›</NuxtLink>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="/images/coffee.svg" alt="" />
+      <img src="/images/tea.svg" alt="" />
+      <img src="/images/snack.svg" alt="" />
+    </div>
   </section>
 
-  <h2>หมวดหมู่</h2>
+  <div class="sec-head">
+    <div>
+      <h2>หมวดหมู่</h2>
+      <p>เลือกดูตามประเภทสินค้า</p>
+    </div>
+  </div>
   <ApiState
     :pending="categories.pending.value"
     :error="categories.error.value"
@@ -38,12 +50,19 @@ const categories = useApiData(() => request<List<Category>>('/api/categories'), 
         :to="{ path: '/products', query: { category: c.slug } }"
         class="chip"
       >
+        <img :src="categoryImage(c.slug)" alt="" />
         {{ c.name }}
       </NuxtLink>
     </div>
   </ApiState>
 
-  <h2>สินค้าแนะนำ</h2>
+  <div class="sec-head">
+    <div>
+      <h2>สินค้าแนะนำ</h2>
+      <p>สินค้าขายดี ไม่ควรพลาด</p>
+    </div>
+    <NuxtLink to="/products" class="btn btn-ghost btn-small">ดูสินค้าทั้งหมด ›</NuxtLink>
+  </div>
   <ApiState
     :pending="featured.pending.value"
     :error="featured.error.value"

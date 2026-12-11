@@ -5,10 +5,11 @@ defineProps<{ product: Product }>()
 </script>
 
 <template>
-  <NuxtLink :to="`/products/${product.slug}`" class="card product-card">
-    <img :src="product.image_url || '/images/placeholder.svg'" :alt="product.name" />
+  <NuxtLink :to="`/products/${product.slug}`" class="card product-card" :class="{ 'sold-out': product.stock === 0 }">
+    <span v-if="product.is_featured" class="ribbon">แนะนำ</span>
+    <div class="img-wrap"><img :src="product.image_url || '/images/placeholder.svg'" :alt="product.name" /></div>
     <div class="product-body">
-      <span class="muted small">{{ product.category?.name }}</span>
+      <span class="cat">{{ product.category?.name }}</span>
       <h3>{{ product.name }}</h3>
       <div class="row">
         <strong>{{ formatBaht(product.price_satang) }}</strong>

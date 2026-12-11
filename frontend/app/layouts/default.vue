@@ -11,7 +11,7 @@ function onLogout() {
 <template>
   <div class="shell">
     <header class="topbar">
-      <NuxtLink to="/" class="brand">sda-shop</NuxtLink>
+      <NuxtLink to="/" class="brand" aria-label="SDA Shop หน้าแรก"><BrandLogo /></NuxtLink>
       <nav>
         <NuxtLink to="/products">สินค้า</NuxtLink>
         <NuxtLink to="/cart">ตะกร้า</NuxtLink>
@@ -31,7 +31,9 @@ function onLogout() {
       <slot />
     </main>
     <footer class="footer muted small">
-      sda-shop · ร้านตัวอย่างของคอร์ส Screen to API · API: <code>{{ config.public.apiBase }}</code>
+      <span class="brand"><BrandLogo :size="24" /></span>
+      <span>ร้านตัวอย่างของคอร์ส Screen to API</span>
+      <span>API: <code>{{ config.public.apiBase }}</code></span>
     </footer>
   </div>
 </template>

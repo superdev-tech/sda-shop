@@ -74,6 +74,6 @@ const n = computed(() => props.count ?? { chips: 4, cards: 4, detail: 1, fields:
     <p>{{ props.error.message }}</p>
     <code>{{ props.endpoint }}</code>
   </div>
-  <div v-else-if="props.empty" class="state">{{ props.emptyText ?? 'ยังไม่มีข้อมูล' }}</div>
+  <div v-else-if="props.empty" class="state state-empty"><img src="/images/placeholder.svg" alt="" />{{ props.emptyText ?? 'ยังไม่มีข้อมูล' }}</div>
   <slot v-else />
 </template>

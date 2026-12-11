@@ -31,8 +31,10 @@ async function submit() {
 </script>
 
 <template>
-  <form class="card form" @submit.prevent="submit">
+  <form class="card form auth" @submit.prevent="submit">
+    <BrandLogo :size="40" />
     <h1>เข้าสู่ระบบ</h1>
+    <p class="muted sub">ยินดีต้อนรับกลับมา</p>
     <label>อีเมล <input v-model="form.email" type="email" required /></label>
     <label>รหัสผ่าน <input v-model="form.password" type="password" required /></label>
     <button class="btn" :disabled="loading">{{ loading ? 'กำลังเข้าสู่ระบบ…' : 'เข้าสู่ระบบ' }}</button>

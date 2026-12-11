@@ -5,13 +5,13 @@ meta {
 }
 
 get {
-  url: {{baseUrl}}/api/orders/:id
+  url: {{baseUrl}}/api/orders/:order_id
   body: none
   auth: bearer
 }
 
 params:path {
-  id: {{orderId}}
+  order_id: {{orderId}}
 }
 
 auth:bearer {
@@ -24,7 +24,7 @@ assert {
 }
 
 docs {
-  ## GET /api/orders/:id
+  ## GET /api/orders/:order_id
 
   หน้ารายละเอียดคำสั่งซื้อ · private
 

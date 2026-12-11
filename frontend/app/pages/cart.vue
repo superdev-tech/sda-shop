@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // ตะกร้าสินค้า (ต้อง login)
 //   เส้น 8:  GET    /api/cart
-//   เส้น 10: PATCH  /api/cart/items/:productId   { quantity }
-//   เส้น 11: DELETE /api/cart/items/:productId
+//   เส้น 10: PATCH  /api/cart/items/:product_id   { quantity }
+//   เส้น 11: DELETE /api/cart/items/:product_id
 //   เส้น 12: POST   /api/orders                  สร้างคำสั่งซื้อจากตะกร้า
 import type { ApiError } from '~/composables/useApi'
 import type { Cart, One, Order } from '~/composables/types'
@@ -59,15 +59,21 @@ async function checkout() {
     skeleton="rows"
     empty-text="ตะกร้ายังว่าง"
   >
-    <div v-if="cart.data.value" class="card">
+    <div v-if="cart.data.value" class="cart-layout">
+      <div class="card">
       <table class="table">
         <thead>
-          <tr><th>สินค้า</th><th>ราคา</th><th>จำนวน</th><th>รวม</th><th /></tr>
+          <tr><th>สินค้า</th><th class="num hide-sm">ราคา</th><th>จำนวน</th><th class="num">รวม</th><th /></tr>
         </thead>
         <tbody>
           <tr v-for="item in cart.data.value.data.items" :key="item.product_id">
-            <td><NuxtLink :to="`/products/${item.slug}`">{{ item.name }}</NuxtLink></td>
-            <td>{{ formatBaht(item.price_satang) }}</td>
+            <td>
+              <NuxtLink :to="`/products/${item.slug}`" class="item">
+                <img :src="item.image_url || '/images/placeholder.svg'" :alt="item.name" />
+                {{ item.name }}
+              </NuxtLink>
+            </td>
+            <td class="num hide-sm">{{ formatBaht(item.price_satang) }}</td>
             <td>
               <input
                 type="number"
@@ -79,15 +85,19 @@ async function checkout() {
                 @change="setQty(item.product_id, Number(($event.target as HTMLInputElement).value))"
               />
             </td>
-            <td>{{ formatBaht(item.price_satang * item.quantity) }}</td>
+            <td class="num">{{ formatBaht(item.price_satang * item.quantity) }}</td>
             <td><button class="link danger" :disabled="busy" @click="remove(item.product_id)">ลบ</button></td>
           </tr>
         </tbody>
       </table>
-      <div class="row end">
-        <strong>ยอดรวม {{ formatBaht(cart.data.value.data.total_satang) }}</strong>
-        <button class="btn" :disabled="busy" @click="checkout">สั่งซื้อ</button>
       </div>
+      <aside class="card summary">
+        <h2>สรุปคำสั่งซื้อ</h2>
+        <p class="sum-row"><span class="muted">จำนวนสินค้า</span><span>{{ cart.data.value.data.items.reduce((n, i) => n + i.quantity, 0) }} ชิ้น</span></p>
+        <p class="sum-row grand"><span>ยอดรวม</span><strong>{{ formatBaht(cart.data.value.data.total_satang) }}</strong></p>
+        <button class="btn btn-block" :disabled="busy" @click="checkout">สั่งซื้อ</button>
+        <NuxtLink to="/products" class="small center">เลือกสินค้าต่อ</NuxtLink>
+      </aside>
     </div>
   </ApiState>
   <ActionResult :error="actionError" />

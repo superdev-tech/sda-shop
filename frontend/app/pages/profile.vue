@@ -12,10 +12,16 @@ const me = useApiData(() => request<One<AuthUser>>('/api/me'), [], () => ({ data
 <template>
   <h1>โปรไฟล์ของฉัน</h1>
   <ApiState :pending="me.pending.value" :error="me.error.value" endpoint="GET /api/me" skeleton="fields" :placeholder="me.placeholder.value">
-    <div v-if="me.data.value" class="card">
-      <p><span class="muted">ชื่อ</span> {{ me.data.value.data.name }}</p>
-      <p><span class="muted">อีเมล</span> {{ me.data.value.data.email }}</p>
-      <p><span class="muted">บทบาท</span> {{ me.data.value.data.role === 'admin' ? 'ผู้ดูแลร้าน' : 'ลูกค้า' }}</p>
+    <div v-if="me.data.value" class="card profile">
+      <span class="avatar">{{ me.data.value.data.name.slice(0, 1) }}</span>
+      <div>
+        <h2>{{ me.data.value.data.name }}</h2>
+        <p class="muted">{{ me.data.value.data.email }}</p>
+        <span class="badge" :class="me.data.value.data.role === 'admin' ? 'status-shipped' : 'status-completed'">
+          {{ me.data.value.data.role === 'admin' ? 'ผู้ดูแลร้าน' : 'ลูกค้า' }}
+        </span>
+      </div>
+      <NuxtLink to="/orders" class="btn btn-ghost">คำสั่งซื้อของฉัน</NuxtLink>
     </div>
   </ApiState>
 </template>

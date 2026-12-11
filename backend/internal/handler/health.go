@@ -14,6 +14,7 @@ func (a *Adapter) GetHealth(c *fiber.Ctx) error {
 	ctx, cancel := context.WithTimeout(c.UserContext(), 3*time.Second)
 	defer cancel()
 
+	// ● breakpoint 2 (ไล่ /healthz): handler รับ request แล้วส่งต่อให้ service
 	health, err := a.ports.ServiceLayer.CheckHealth(ctx)
 	if err != nil {
 		return c.Status(fiber.StatusServiceUnavailable).JSON(fiber.Map{"status": "error", "database": "down"})

@@ -5,13 +5,13 @@ meta {
 }
 
 delete {
-  url: {{baseUrl}}/api/cart/items/:productId
+  url: {{baseUrl}}/api/cart/items/:product_id
   body: none
   auth: bearer
 }
 
 params:path {
-  productId: 1
+  product_id: 1
 }
 
 auth:bearer {
@@ -23,7 +23,7 @@ assert {
 }
 
 docs {
-  ## DELETE /api/cart/items/:productId
+  ## DELETE /api/cart/items/:product_id
 
   ปุ่มลบในหน้าตะกร้า · private
 

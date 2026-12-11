@@ -44,8 +44,8 @@ async function submit() {
 </script>
 
 <template>
-  <NuxtLink to="/admin/orders" class="muted small">← หลังร้าน</NuxtLink>
-  <form class="card form" @submit.prevent="submit">
+  <NuxtLink to="/admin/orders" class="back muted small">← หลังร้าน</NuxtLink>
+  <form class="card form wide" @submit.prevent="submit">
     <h1>เพิ่มสินค้า</h1>
     <label>ชื่อสินค้า <input v-model="form.name" required /></label>
     <label>slug (ใช้ใน URL) <input v-model="form.slug" pattern="[a-z0-9-]+" required /></label>

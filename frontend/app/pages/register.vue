@@ -26,8 +26,10 @@ async function submit() {
 </script>
 
 <template>
-  <form class="card form" @submit.prevent="submit">
+  <form class="card form auth" @submit.prevent="submit">
+    <BrandLogo :size="40" />
     <h1>สมัครสมาชิก</h1>
+    <p class="muted sub">สร้างบัญชีเพื่อสั่งซื้อและติดตามคำสั่งซื้อ</p>
     <label>ชื่อ <input v-model="form.name" required /></label>
     <label>อีเมล <input v-model="form.email" type="email" required /></label>
     <label>รหัสผ่าน <input v-model="form.password" type="password" minlength="8" required /></label>

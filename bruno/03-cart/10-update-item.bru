@@ -5,13 +5,13 @@ meta {
 }
 
 patch {
-  url: {{baseUrl}}/api/cart/items/:productId
+  url: {{baseUrl}}/api/cart/items/:product_id
   body: json
   auth: bearer
 }
 
 params:path {
-  productId: 1
+  product_id: 1
 }
 
 auth:bearer {
@@ -29,7 +29,7 @@ assert {
 }
 
 docs {
-  ## PATCH /api/cart/items/:productId
+  ## PATCH /api/cart/items/:product_id
 
   ปุ่ม + / − ในหน้าตะกร้า · private
 

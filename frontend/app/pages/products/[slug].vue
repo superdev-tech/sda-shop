@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // รายละเอียดสินค้า
-//   เส้น 4: GET /api/products/:slug
+//   เส้น 4: GET /api/products/:product_slug
 //   เส้น 9: POST /api/cart/items  (ต้อง login)
 import type { ApiError } from '~/composables/useApi'
 import type { One, Product } from '~/composables/types'
@@ -44,19 +44,25 @@ async function addToCart() {
 </script>
 
 <template>
-  <NuxtLink to="/products" class="muted small">← กลับไปหน้าสินค้า</NuxtLink>
+  <nav class="crumbs small">
+    <NuxtLink to="/products">สินค้า</NuxtLink>
+    <template v-if="product.data.value?.data.category">
+      <span>/</span>
+      <NuxtLink :to="{ path: '/products', query: { category: product.data.value.data.category.slug } }">{{ product.data.value.data.category.name }}</NuxtLink>
+    </template>
+  </nav>
   <ApiState :pending="product.pending.value" :error="product.error.value" :endpoint="`GET /api/products/${slug}`" skeleton="detail" :placeholder="product.placeholder.value">
     <div v-if="product.data.value" class="detail">
       <img :src="product.data.value.data.image_url || '/images/placeholder.svg'" :alt="product.data.value.data.name" />
       <div>
-        <span class="muted">{{ product.data.value.data.category?.name }}</span>
+        <span class="cat">{{ product.data.value.data.category?.name }}</span>
         <h1>{{ product.data.value.data.name }}</h1>
         <p class="price">{{ formatBaht(product.data.value.data.price_satang) }}</p>
-        <p>{{ product.data.value.data.description }}</p>
-        <p class="muted small">
+        <p class="desc">{{ product.data.value.data.description }}</p>
+        <p class="stock" :class="{ out: product.data.value.data.stock === 0 }">
           {{ product.data.value.data.stock > 0 ? `เหลือ ${product.data.value.data.stock} ชิ้น` : 'สินค้าหมด' }}
         </p>
-        <div class="row">
+        <div class="buy">
           <input v-model.number="quantity" type="number" min="1" :max="product.data.value.data.stock" class="qty" />
           <button class="btn" :disabled="adding || product.data.value.data.stock === 0" @click="addToCart">
             {{ adding ? 'กำลังเพิ่ม…' : 'ใส่ตะกร้า' }}

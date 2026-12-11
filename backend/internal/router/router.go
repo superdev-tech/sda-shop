@@ -15,6 +15,7 @@ func (a *Adapter) Mount(app *fiber.App) {
 	h := a.ports.HandlerLayer
 	tokens := a.ports.Tokens
 
+	// ● breakpoint 1 (ไล่ /healthz): หยุดบรรทัดถัดไปตอน server เริ่ม เห็นว่าเส้นถูกผูกกับ handler ตัวไหน
 	app.Get("/healthz", h.GetHealth)
 
 	api := app.Group("/api")
@@ -30,5 +31,6 @@ func (a *Adapter) Mount(app *fiber.App) {
 
 // notFound ตอบ 404 ในรูปแบบ error กลาง ให้ทุกเส้นที่ไม่มี (รวมทุกเส้นใต้ /api ที่ยังไม่ได้เขียน)
 func notFound(c *fiber.Ctx) error {
+	// ● breakpoint (เส้นที่ไม่มี): ทุกเส้นที่ไม่ได้ผูกไว้มาหยุดที่บรรทัดถัดไปที่เดียว
 	return handler.WriteError(c, fiber.StatusNotFound, "not_found", "ยังไม่มีเส้นนี้: "+c.Method()+" "+c.Path())
 }
