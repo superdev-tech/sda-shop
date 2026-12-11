@@ -30,6 +30,8 @@ var (
 	ErrOrderNotFound = errors.New("ไม่พบคำสั่งซื้อ")
 	// ErrOrderForbidden มีคำสั่งซื้อเลขนี้ แต่เป็นของคนอื่น
 	ErrOrderForbidden = errors.New("คำสั่งซื้อนี้ไม่ใช่ของผู้ใช้คนนี้")
+	// ErrInvalidStatus สถานะที่ส่งมาไม่อยู่ในรายการที่ร้านใช้
+	ErrInvalidStatus = errors.New("สถานะไม่ถูกต้อง")
 )
 
 // CreateOrder สร้างคำสั่งซื้อจากของในตะกร้า
@@ -87,4 +89,27 @@ func (a *Adapter) GetMyOrder(ctx context.Context, userID, orderID int64) (domain
 		return domain.Order{}, ErrOrderForbidden
 	}
 	return order, nil
+}
+
+// UpdateOrderStatus เปลี่ยนสถานะคำสั่งซื้อจากหลังร้าน
+func (a *Adapter) UpdateOrderStatus(ctx context.Context, orderID int64, status string) (domain.Order, error) {
+	if !isOrderStatus(status) {
+		return domain.Order{}, ErrInvalidStatus
+	}
+	order, err := a.ports.StorageLayer.UpdateOrderStatus(ctx, orderID, status)
+	if errors.Is(err, domain.ErrNotFound) {
+		return domain.Order{}, ErrOrderNotFound
+	}
+	return order, err
+}
+
+// isOrderStatus เช็กว่าเป็นสถานะที่ร้านใช้หรือไม่
+func isOrderStatus(status string) bool {
+	switch status {
+	case domain.OrderPending, domain.OrderPaid, domain.OrderShipped,
+		domain.OrderCompleted, domain.OrderCancelled:
+		return true
+	default:
+		return false
+	}
 }

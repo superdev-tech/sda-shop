@@ -37,6 +37,7 @@ type ProductPort interface {
 	ListFeaturedProducts(ctx context.Context) ([]domain.Product, error)
 	FindProductBySlug(ctx context.Context, slug string) (domain.Product, error)
 	FindProductByID(ctx context.Context, id int64) (domain.Product, error)
+	CreateProduct(ctx context.Context, p domain.Product) (domain.Product, error)
 }
 
 // CartPort อ่านและแก้ตะกร้า (เพิ่มในคลิป 5.5–5.6)
@@ -53,6 +54,7 @@ type OrderPort interface {
 	CreateOrder(ctx context.Context, o domain.Order) (domain.Order, error)
 	ListOrdersByUser(ctx context.Context, userID int64) ([]domain.Order, error)
 	FindOrderByID(ctx context.Context, id int64) (domain.Order, error)
+	UpdateOrderStatus(ctx context.Context, id int64, status string) (domain.Order, error)
 }
 
 // TokenPort ออก token ให้ผู้ใช้ที่ login ผ่าน (auth.TokenMaker จาก kernel ทำได้)

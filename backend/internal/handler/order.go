@@ -19,6 +19,10 @@ func (a *Adapter) ListAllOrders(c *fiber.Ctx) error {
 	return c.JSON(fiber.Map{"data": orders})
 }
 
+type updateOrderStatusRequest struct {
+	Status string `json:"status"`
+}
+
 // CreateOrder POST /api/orders → 201 {"data": order} (สร้างจากของในตะกร้า ไม่ต้องส่ง body)
 func (a *Adapter) CreateOrder(c *fiber.Ctx) error {
 	claims, ok := claimsFrom(c)
@@ -70,6 +74,31 @@ func (a *Adapter) GetMyOrder(c *fiber.Ctx) error {
 		return WriteError(c, fiber.StatusBadRequest, "validation_error", "ไม่พบคำสั่งซื้อเลขนี้")
 	case errors.Is(err, service.ErrOrderForbidden):
 		return WriteError(c, fiber.StatusForbidden, "forbidden", "คำสั่งซื้อนี้ไม่ใช่ของบัญชีนี้")
+	case err != nil:
+		return internalError(c, err)
+	}
+	return c.JSON(fiber.Map{"data": order})
+}
+
+// UpdateOrderStatus PATCH /api/admin/orders/:order_id/status → 200 {"data": order} (admin เท่านั้น)
+// ไม่มีคำสั่งซื้อเลขนี้ → 400
+func (a *Adapter) UpdateOrderStatus(c *fiber.Ctx) error {
+	id, err := c.ParamsInt("order_id")
+	if err != nil || id < 1 {
+		return WriteError(c, fiber.StatusBadRequest, "validation_error", "order_id ต้องเป็นตัวเลขตั้งแต่ 1 ขึ้นไป")
+	}
+	var req updateOrderStatusRequest
+	if err := c.BodyParser(&req); err != nil {
+		return WriteError(c, fiber.StatusBadRequest, "validation_error", "อ่าน body ไม่ได้ ต้องส่งเป็น JSON")
+	}
+
+	order, err := a.ports.ServiceLayer.UpdateOrderStatus(c.UserContext(), int64(id), req.Status)
+	switch {
+	case errors.Is(err, service.ErrInvalidStatus):
+		return WriteError(c, fiber.StatusBadRequest, "validation_error",
+			"status ต้องเป็น pending, paid, shipped, completed หรือ cancelled")
+	case errors.Is(err, service.ErrOrderNotFound):
+		return WriteError(c, fiber.StatusBadRequest, "validation_error", "ไม่พบคำสั่งซื้อเลขนี้")
 	case err != nil:
 		return internalError(c, err)
 	}

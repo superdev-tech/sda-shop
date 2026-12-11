@@ -5,6 +5,7 @@ import (
 	"errors"
 
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgconn"
 
 	"github.com/superdev-tech/sda-shop/backend/internal/kernel/domain"
 )
@@ -73,6 +74,32 @@ func (a *Adapter) FindProductBySlug(ctx context.Context, slug string) (domain.Pr
 // FindProductByID หาสินค้าจาก id ไม่พบคืน domain.ErrNotFound
 func (a *Adapter) FindProductByID(ctx context.Context, id int64) (domain.Product, error) {
 	return a.findProduct(ctx, `WHERE p.id = $1`, id)
+}
+
+// CreateProduct เพิ่มสินค้าใหม่ แล้วอ่านกลับมาพร้อมหมวด
+//   - slug ซ้ำ (ชน UNIQUE) คืน domain.ErrAlreadyExists
+//   - category_id ไม่มีอยู่จริง (ชน FOREIGN KEY) คืน domain.ErrNotFound
+func (a *Adapter) CreateProduct(ctx context.Context, p domain.Product) (domain.Product, error) {
+	var id int64
+	err := a.ports.DB.QueryRow(ctx,
+		`INSERT INTO products (category_id, slug, name, description, price_satang, stock, image_url, is_featured)
+		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+		 RETURNING id`,
+		p.Category.ID, p.Slug, p.Name, p.Description, p.PriceSatang, p.Stock, p.ImageURL, p.IsFeatured,
+	).Scan(&id)
+	if err != nil {
+		var pgErr *pgconn.PgError
+		if errors.As(err, &pgErr) {
+			switch pgErr.Code {
+			case "23505": // unique_violation
+				return domain.Product{}, domain.ErrAlreadyExists
+			case "23503": // foreign_key_violation
+				return domain.Product{}, domain.ErrNotFound
+			}
+		}
+		return domain.Product{}, err
+	}
+	return a.FindProductByID(ctx, id)
 }
 
 func (a *Adapter) findProduct(ctx context.Context, where string, arg any) (domain.Product, error) {

@@ -45,6 +45,8 @@ type HandlerPort interface {
 
 	// หลังร้าน (15 มีให้ตั้งแต่ start-m5 · 16–17 คลิป 5.9)
 	ListAllOrders(c *fiber.Ctx) error
+	UpdateOrderStatus(c *fiber.Ctx) error
+	CreateProduct(c *fiber.Ctx) error
 }
 
 // TokenPort ตรวจ token ได้ (auth.TokenMaker จาก kernel ทำได้)

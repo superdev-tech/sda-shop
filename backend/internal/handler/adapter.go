@@ -35,6 +35,7 @@ type ProductPort interface {
 	ListProducts(ctx context.Context, f domain.ProductFilter) ([]domain.Product, int, error)
 	ListFeaturedProducts(ctx context.Context) ([]domain.Product, error)
 	GetProductBySlug(ctx context.Context, slug string) (domain.Product, error)
+	CreateProduct(ctx context.Context, p domain.Product) (domain.Product, error)
 }
 
 // CartPort อ่านและแก้ตะกร้าของคนที่ login อยู่ (เพิ่มในคลิป 5.5–5.6)
@@ -51,6 +52,7 @@ type OrderPort interface {
 	CreateOrder(ctx context.Context, userID int64) (domain.Order, error)
 	ListMyOrders(ctx context.Context, userID int64) ([]domain.Order, error)
 	GetMyOrder(ctx context.Context, userID, orderID int64) (domain.Order, error)
+	UpdateOrderStatus(ctx context.Context, orderID int64, status string) (domain.Order, error)
 }
 
 // ServicePort รวมทุกเรื่องที่ service ทำให้ได้ไว้ในร่องเดียว

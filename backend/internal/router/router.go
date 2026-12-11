@@ -45,6 +45,8 @@ func (a *Adapter) Mount(app *fiber.App) {
 	// หลังร้าน (admin เท่านั้น)
 	admin := api.Group("/admin", RequireAuth(tokens), RequireRole("admin"))
 	admin.Get("/orders", h.ListAllOrders)
+	admin.Patch("/orders/:order_id/status", h.UpdateOrderStatus)
+	admin.Post("/products", h.CreateProduct)
 
 	app.Use(notFound)
 }

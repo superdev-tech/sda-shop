@@ -178,6 +178,23 @@ func (a *Adapter) FindOrderByID(ctx context.Context, id int64) (domain.Order, er
 	return a.withItems(ctx, o)
 }
 
+// UpdateOrderStatus เปลี่ยนสถานะคำสั่งซื้อ แล้วคืนใบที่อัปเดตแล้ว ไม่พบคืน domain.ErrNotFound
+func (a *Adapter) UpdateOrderStatus(ctx context.Context, id int64, status string) (domain.Order, error) {
+	var o domain.Order
+	err := a.ports.DB.QueryRow(ctx,
+		`UPDATE orders SET status = $2, updated_at = now()
+		 WHERE id = $1
+		 RETURNING id, user_id, status, total_satang, created_at`, id, status,
+	).Scan(&o.ID, &o.UserID, &o.Status, &o.TotalSatang, &o.CreatedAt)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return domain.Order{}, domain.ErrNotFound
+	}
+	if err != nil {
+		return domain.Order{}, err
+	}
+	return a.withItems(ctx, o)
+}
+
 // withItems เติมสินค้าให้คำสั่งซื้อใบเดียว
 func (a *Adapter) withItems(ctx context.Context, o domain.Order) (domain.Order, error) {
 	items, err := a.listOrderItems(ctx, []int64{o.ID})
