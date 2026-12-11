@@ -58,6 +58,7 @@ type fakeService struct {
 	fakeOrders
 	handler.CategoryPort
 	handler.ProductPort
+	handler.CartPort
 }
 
 // fakeTokens รับ token เป็นชื่อ role ตรง ๆ เช่น "admin" หรือ "customer"

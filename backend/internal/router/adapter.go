@@ -32,6 +32,12 @@ type HandlerPort interface {
 	ListFeaturedProducts(c *fiber.Ctx) error
 	GetProduct(c *fiber.Ctx) error
 
+	// ตะกร้า (คลิป 5.5–5.6)
+	GetCart(c *fiber.Ctx) error
+	AddCartItem(c *fiber.Ctx) error
+	UpdateCartItem(c *fiber.Ctx) error
+	RemoveCartItem(c *fiber.Ctx) error
+
 	// หลังร้าน (15 มีให้ตั้งแต่ start-m5 · 16–17 คลิป 5.9)
 	ListAllOrders(c *fiber.Ctx) error
 }
