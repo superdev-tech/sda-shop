@@ -206,16 +206,40 @@ func TestRegisterHidesPasswordHash(t *testing.T) {
 	}
 }
 
-func TestPreflightForJSONIsNotAllowedYet(t *testing.T) {
-	req := httptest.NewRequest("OPTIONS", "/api/auth/login", nil)
+// คลิป 6.3: preflight ของหน้าเว็บ (ส่ง JSON + token) ต้องผ่าน
+func TestPreflightAllowsJSONAndToken(t *testing.T) {
+	req := httptest.NewRequest("OPTIONS", "/api/cart/items/1", nil)
 	req.Header.Set("Origin", "http://localhost:3000")
-	req.Header.Set("Access-Control-Request-Method", "POST")
-	req.Header.Set("Access-Control-Request-Headers", "content-type")
+	req.Header.Set("Access-Control-Request-Method", "PATCH")
+	req.Header.Set("Access-Control-Request-Headers", "content-type,authorization")
 	res, err := newApp(nil).Test(req)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := res.Header.Get("Access-Control-Allow-Headers"); got != "Accept" {
-		t.Fatalf("want only Accept allowed until clip 6.3, got %q", got)
+	if res.StatusCode != 204 {
+		t.Fatalf("want 204 for preflight, got %d", res.StatusCode)
+	}
+	headers := strings.ToLower(res.Header.Get("Access-Control-Allow-Headers"))
+	for _, h := range []string{"content-type", "authorization"} {
+		if !strings.Contains(headers, h) {
+			t.Fatalf("want %s allowed, got %q", h, headers)
+		}
+	}
+	if !strings.Contains(res.Header.Get("Access-Control-Allow-Methods"), "PATCH") {
+		t.Fatalf("want PATCH allowed, got %q", res.Header.Get("Access-Control-Allow-Methods"))
+	}
+}
+
+// origin อื่นที่ไม่ใช่หน้าเว็บของเรา ไม่ได้ header อนุญาต
+func TestPreflightRejectsOtherOrigin(t *testing.T) {
+	req := httptest.NewRequest("OPTIONS", "/api/auth/login", nil)
+	req.Header.Set("Origin", "https://evil.example")
+	req.Header.Set("Access-Control-Request-Method", "POST")
+	res, err := newApp(nil).Test(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := res.Header.Get("Access-Control-Allow-Origin"); got != "" {
+		t.Fatalf("want no CORS header for other origin, got %q", got)
 	}
 }
