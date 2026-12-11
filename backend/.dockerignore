@@ -1,0 +1,6 @@
+# ไม่ส่งไฟล์เหล่านี้เข้าไปตอน docker build (ไฟล์ลับ, ไฟล์ทดลอง, ผล build)
+.env
+*.env
+examples/
+*_test.go
+api
