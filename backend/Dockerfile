@@ -1,4 +1,4 @@
-# Dockerfile ของ backend (คลิป 7.3) แบบ multi-stage build
+# Dockerfile ของ backend แบบ multi-stage build
 # สร้าง image จากโฟลเดอร์ backend:  docker build -t sda-shop-api ./backend
 # รัน:  docker run --rm -p 8080:8080 --env-file .env sda-shop-api
 

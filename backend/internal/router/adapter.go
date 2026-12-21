@@ -21,34 +21,34 @@ import (
 type HandlerPort interface {
 	GetHealth(c *fiber.Ctx) error
 
-	// สมาชิก (มีให้ตั้งแต่ start-m5)
+	// สมาชิก
 	Register(c *fiber.Ctx) error
 	Login(c *fiber.Ctx) error
 	Me(c *fiber.Ctx) error
 
-	// หน้าร้าน (คลิป 5.2–5.4)
+	// หน้าร้าน
 	ListCategories(c *fiber.Ctx) error
 	ListProducts(c *fiber.Ctx) error
 	ListFeaturedProducts(c *fiber.Ctx) error
 	GetProduct(c *fiber.Ctx) error
 
-	// ตะกร้า (คลิป 5.5–5.6)
+	// ตะกร้า
 	GetCart(c *fiber.Ctx) error
 	AddCartItem(c *fiber.Ctx) error
 	UpdateCartItem(c *fiber.Ctx) error
 	RemoveCartItem(c *fiber.Ctx) error
 
-	// คำสั่งซื้อ (คลิป 5.7–5.8)
+	// คำสั่งซื้อ
 	CreateOrder(c *fiber.Ctx) error
 	ListMyOrders(c *fiber.Ctx) error
 	GetMyOrder(c *fiber.Ctx) error
 
-	// หลังร้าน (15 มีให้ตั้งแต่ start-m5 · 16–17 คลิป 5.9)
+	// หลังร้าน
 	ListAllOrders(c *fiber.Ctx) error
 	UpdateOrderStatus(c *fiber.Ctx) error
 	CreateProduct(c *fiber.Ctx) error
 
-	// อัปโหลดรูป (คลิป 5.10)
+	// อัปโหลดรูป
 	UploadImage(c *fiber.Ctx) error
 }
 
