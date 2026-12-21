@@ -8,8 +8,7 @@ import (
 
 // ---- ตัวต่อเลโก้ของชั้น service ----
 // ทุกชั้นเขียนไฟล์นี้แบบเดียวกัน: port → Ports → Adapter → New
-// ส่วนตุ่ม (public method) แยกไว้ตามเรื่องในไฟล์ health.go, auth.go, category.go,
-// product.go, cart.go, order.go, upload.go
+// ส่วนตุ่ม (public method) แยกไว้เรื่องละไฟล์ เช่น health.go, auth.go
 
 // 1. port: สิ่งที่ service ต้องใช้จากข้างนอก แยกเป็นเรื่อง ๆ
 // service เป็นคนเรียก จึงเป็นคนกำหนดหน้าตาของ port (ไม่ใช่ storage)
@@ -26,12 +25,12 @@ type UserPort interface {
 	FindUserByID(ctx context.Context, id int64) (domain.User, error)
 }
 
-// CategoryPort อ่านหมวดหมู่ (เพิ่มในคลิป 5.2)
+// CategoryPort อ่านหมวดหมู่
 type CategoryPort interface {
 	ListCategories(ctx context.Context) ([]domain.Category, error)
 }
 
-// ProductPort อ่านและเพิ่มสินค้า (เพิ่มในคลิป 5.3–5.4 และ 5.9)
+// ProductPort อ่านและเพิ่มสินค้า
 type ProductPort interface {
 	ListProducts(ctx context.Context, f domain.ProductFilter) ([]domain.Product, int, error)
 	ListFeaturedProducts(ctx context.Context) ([]domain.Product, error)
@@ -40,7 +39,7 @@ type ProductPort interface {
 	CreateProduct(ctx context.Context, p domain.Product) (domain.Product, error)
 }
 
-// CartPort อ่านและแก้ตะกร้า (เพิ่มในคลิป 5.5–5.6)
+// CartPort อ่านและแก้ตะกร้า
 type CartPort interface {
 	ListCartItems(ctx context.Context, userID int64) ([]domain.CartItem, error)
 	AddCartItem(ctx context.Context, userID, productID int64, quantity int) error
@@ -62,7 +61,7 @@ type TokenPort interface {
 	Issue(userID int64, role string) (string, error)
 }
 
-// FilePort เก็บไฟล์รูปแล้วคืน URL (filestore.Adapter ทำได้ เพิ่มในคลิป 5.10)
+// FilePort เก็บไฟล์รูปแล้วคืน URL (filestore.Adapter ทำได้)
 type FilePort interface {
 	SaveImage(ctx context.Context, name, contentType string, data []byte) (string, error)
 }

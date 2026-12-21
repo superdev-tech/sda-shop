@@ -2,17 +2,16 @@
 
 โค้ดประกอบคอร์ส **ออกแบบและสร้าง API ด้วย Go Fiber (Screen to API)** ของ Superdev Academy
 
-repo นี้คือร้านค้าออนไลน์ **sda-shop** ที่หน้าเว็บ (frontend) พร้อมใช้แล้ว แต่ backend ยังไม่มี API สักเส้น
-ตลอดคอร์สเราจะแตกหน้าจอออกมาเป็น API 17 เส้น ออกแบบใน Bruno แล้วเขียนด้วย Go จนร้านใช้งานได้จริง
-แล้วเพิ่มเส้นที่ 18 สำหรับอัปโหลดรูปสินค้าในคลิป 5.10
+repo นี้คือร้านค้าออนไลน์ **sda-shop** ที่หน้าเว็บ (frontend) พร้อมใช้แล้ว ส่วน backend ตอนเริ่มคอร์สยังไม่มี API สักเส้น
+ตลอดคอร์สเราจะแตกหน้าจอออกมาเป็น API 18 เส้น (ออกแบบ 17 เส้นในโมดูล 3 แล้วเพิ่มเส้นอัปโหลดรูปในโมดูล 5) ออกแบบใน Bruno แล้วเขียนด้วย Go จนร้านใช้งานได้จริง
 
 | โฟลเดอร์ / ไฟล์ | คืออะไร |
 |---|---|
 | `frontend/` | หน้าเว็บร้านค้า เขียนด้วย Nuxt พร้อมใช้แล้ว ไม่ต้องแก้ |
 | `backend/` | ส่วนที่คุณจะเขียนตลอดทั้งคอร์ส (Go + Fiber) |
 | `db/migrations/` | ไฟล์ SQL ที่ใช้สร้างตารางในฐานข้อมูล |
-| `db/seed/` | ข้อมูลตัวอย่าง: หมวดหมู่ สินค้า และ admin 1 คน |
-| `bruno/` | collection สำหรับออกแบบและทดสอบ API ตอนนี้มีตัวอย่าง 2 request ส่วนเส้นจริงเติมในโมดูล 3 |
+| `db/seed/` | ข้อมูลตัวอย่าง: หมวดหมู่ สินค้า admin 1 คน ลูกค้า 2 คน และคำสั่งซื้อ |
+| `bruno/` | collection สำหรับออกแบบและทดสอบ API มีแบบของทุกเส้นที่ออกแบบในโมดูล 3 และตัวอย่าง 2 request ไว้ลองยิง |
 | `Makefile` | รวมคำสั่งที่ใช้บ่อย พิมพ์ `make help` เพื่อดูทั้งหมด |
 
 ## เริ่มต้นใช้งาน (ตามโมดูล 2)
@@ -56,7 +55,7 @@ nvm use lts
 
 > repo นี้ lock Node ไว้ที่ **26** (LTS) ในไฟล์ [`.nvmrc`](.nvmrc) พอ clone แล้วให้พิมพ์ `nvm use` ในโฟลเดอร์ repo เพื่อสลับให้ตรง (Windows พิมพ์ `nvm use 26` ตามเลขในไฟล์)
 
-ใน VS Code ให้ติดตั้ง extension **Go**, **Bruno** และแนะนำ **[Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph)** ไว้ดูประวัติ commit
+ใน VS Code ให้ติดตั้ง extension **Go** และแนะนำ **[Git Graph](https://marketplace.visualstudio.com/items?itemName=mhutchie.git-graph)** ไว้ดูประวัติ commit
 
 ### 2. Fork แล้ว clone
 
@@ -85,8 +84,8 @@ make setup
    (host ลงท้าย `pooler.supabase.com`, port `5432`, username เป็น `postgres.<รหัสโปรเจกต์>` — แบบ Direct connection ใช้ได้แค่ IPv6 เน็ตบ้านหลายที่จะต่อไม่ติด)
 3. คัดลอก `.env.example` เป็น `.env` แล้ววางค่าลงใน `DATABASE_URL` อย่าลืมเปลี่ยน `[YOUR-DATABASE-PASSWORD]` เป็นรหัสผ่านจริง
 4. (ตั้งแต่โมดูล 4) ใส่ `JWT_SECRET` เป็นข้อความสุ่มยาวอย่างน้อย 32 ตัวอักษร ใช้เซ็น token ตอน login สุ่มได้ด้วย `openssl rand -hex 32`
-5. (ตั้งแต่คลิป 5.10) ที่เก็บรูปสินค้า: ใน Supabase เปิด **Storage** สร้าง bucket ชื่อ `product-images` แบบ **Public** แล้วใส่ `SUPABASE_URL` (`https://<project-ref>.supabase.co`)
-   กับ `SUPABASE_SECRET_KEY` (ขึ้นต้น `sb_secret_` จาก **Settings > API Keys** ไม่ใช่ S3 access keys) ยังไม่ถึงคลิปนั้นเว้นว่างไว้ได้
+5. (ตอนทำเส้นอัปโหลดรูปในโมดูล 5) ที่เก็บรูปสินค้า: ใน Supabase เปิด **Storage** สร้าง bucket ชื่อ `product-images` แบบ **Public** แล้วใส่ `SUPABASE_URL` (`https://<project-ref>.supabase.co`)
+   กับ `SUPABASE_SECRET_KEY` (ขึ้นต้น `sb_secret_` จาก **Settings > API Keys** ไม่ใช่ S3 access keys) ยังไม่ถึงตอนนั้นเว้นว่างไว้ได้
    ใส่แล้วรัน `make db-seed-images` เพื่อเอารูปสินค้าตัวอย่าง 12 รูปขึ้น bucket ของตัวเอง ก่อนหน้านั้นหน้าเว็บใช้รูปใน `frontend/public/images/products`
 
 ```bash
@@ -101,7 +100,7 @@ cp .env.example .env      # Windows: copy .env.example .env
 make db-migrate
 ```
 
-เปิด Table Editor ใน Supabase จะเห็นตาราง `products` `categories` `users` มีข้อมูลตัวอย่าง (admin 1 คน) ส่วน `cart_items` `orders` `order_items` ยังว่าง ซึ่งเป็นเรื่องปกติ
+เปิด Table Editor ใน Supabase จะเห็นตาราง `products` `categories` `users` `orders` `order_items` มีข้อมูลตัวอย่าง ส่วน `cart_items` ยังว่าง ซึ่งเป็นเรื่องปกติ
 (`app_settings` มาจาก migration `002` ในโมดูล 4 ถ้า pull โค้ดใหม่มาให้รัน `make db-migrate` อีกครั้ง ไฟล์ที่รันไปแล้วจะถูกข้าม)
 
 ### 6. รันทั้งระบบ
@@ -112,9 +111,9 @@ make dev
 
 - หน้าเว็บ: http://localhost:3000
 - backend: http://localhost:8080/healthz ต้องตอบ `{"status":"ok","app_version":"1.0.0"}` (เส้นนี้เช็กการต่อฐานข้อมูลด้วย ถ้าต่อไม่ได้จะตอบ 503)
-- Bruno: เปิดแถบ Bruno ใน VS Code เลือก environment `local` แล้วกด Send ในโฟลเดอร์ `00 · ตัวอย่าง`
+- Bruno: เปิดโฟลเดอร์ `bruno` ในแอป Bruno เลือก environment `local` แล้วกด Send ในโฟลเดอร์ `00 · ตัวอย่าง`
 
-**หน้าเว็บจะขึ้น แต่ยังไม่มีสินค้า** — ตั้งใจให้เป็นแบบนี้
+**ก่อนเขียน API สินค้า หน้าเว็บจะขึ้น แต่ยังไม่มีสินค้า** — ตั้งใจให้เป็นแบบนี้
 เปิด DevTools > Network จะเห็น request ไปที่ `/api/...` ตอบกลับ `404`
 เพราะ frontend เรียก API แล้ว แต่ backend ยังไม่มีเส้นนั้น เราจะเริ่มออกแบบกันในโมดูล 3
 

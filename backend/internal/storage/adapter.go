@@ -9,17 +9,16 @@ import (
 
 // ---- ตัวต่อเลโก้ของชั้น storage ----
 // ทุกชั้นเขียนไฟล์นี้แบบเดียวกัน: port → Ports → Adapter → New
-// ส่วนตุ่ม (public method) แยกไว้ตามเรื่องในไฟล์ setting.go, user.go, category.go,
-// product.go, cart.go, order.go
+// ส่วนตุ่ม (public method) แยกไว้เรื่องละไฟล์ เช่น setting.go, user.go
 
 // 1. port: สิ่งที่ storage ต้องใช้จากข้างนอก คือฐานข้อมูลที่รับ SQL ได้
 // *pgxpool.Pool จาก kernel/database มีเมธอดครบ จึงเสียบได้เลย
 type DBPort interface {
 	Query(ctx context.Context, sql string, args ...any) (pgx.Rows, error)
 	QueryRow(ctx context.Context, sql string, args ...any) pgx.Row
-	// Exec รัน SQL ที่ไม่คืนแถว (UPDATE / DELETE) แล้วบอกว่าโดนกี่แถว (เพิ่มในคลิป 5.5)
+	// Exec รัน SQL ที่ไม่คืนแถว (UPDATE / DELETE) แล้วบอกว่าโดนกี่แถว
 	Exec(ctx context.Context, sql string, args ...any) (pgconn.CommandTag, error)
-	// Begin เปิด transaction ให้หลายคำสั่งสำเร็จพร้อมกันหรือไม่เกิดเลย (เพิ่มในคลิป 5.7)
+	// Begin เปิด transaction ให้หลายคำสั่งสำเร็จพร้อมกันหรือไม่เกิดเลย
 	Begin(ctx context.Context) (pgx.Tx, error)
 }
 

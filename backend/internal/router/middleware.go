@@ -12,7 +12,7 @@ import (
 
 // CORS อนุญาตให้หน้าเว็บจาก frontendOrigin เรียก API ได้ main.go เป็นคนเสียบเข้า app
 //
-// คลิป 6.3: หน้าเว็บส่ง JSON (Content-Type: application/json), แนบ token (Authorization)
+// หน้าเว็บส่ง JSON (Content-Type: application/json), แนบ token (Authorization)
 // และใช้ POST/PATCH/DELETE ซึ่งทำให้เบราว์เซอร์ถามก่อนด้วย OPTIONS (preflight)
 // จึงต้องบอกให้ครบทั้ง method และ header ที่หน้าเว็บใช้
 // ส่วน origin ยังอนุญาตเฉพาะหน้าเว็บของเรา (FRONTEND_ORIGIN) ไม่เปิดเป็น *

@@ -25,7 +25,7 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      // เปลี่ยนได้ด้วย env NUXT_PUBLIC_API_BASE (ใช้ตอน deploy บน Vercel ในโมดูล 5)
+      // เปลี่ยนได้ด้วย env NUXT_PUBLIC_API_BASE (ใช้ตอนที่ backend ไม่ได้อยู่ที่ localhost:8080)
       apiBase: 'http://localhost:8080',
     },
   },
