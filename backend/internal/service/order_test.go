@@ -8,7 +8,7 @@ import (
 	"github.com/superdev-tech/sda-shop/backend/internal/kernel/domain"
 )
 
-// ---- คลิป 6.1–6.2: test การสั่งซื้อ โดยไม่ต้องต่อ Supabase ----
+// ---- test การสั่งซื้อ โดยไม่ต้องต่อ Supabase ----
 // service คุยกับ storage ผ่าน port (interface) เท่านั้น
 // test จึงเสียบ fake ที่เก็บข้อมูลไว้ในหน่วยความจำแทนฐานข้อมูลจริงได้
 

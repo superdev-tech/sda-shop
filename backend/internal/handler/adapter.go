@@ -8,8 +8,7 @@ import (
 
 // ---- ตัวต่อเลโก้ของชั้น handler ----
 // ทุกชั้นเขียนไฟล์นี้แบบเดียวกัน: port → Ports → Adapter → New
-// ส่วนตุ่ม (public method) แยกไว้ตามเรื่องในไฟล์ health.go, auth.go, category.go,
-// product.go, cart.go, order.go, upload.go
+// ส่วนตุ่ม (public method) แยกไว้เรื่องละไฟล์ เช่น health.go, auth.go
 
 // 1. port: สิ่งที่ handler ต้องใช้จากชั้น service แยกเป็นเรื่อง ๆ
 
@@ -25,12 +24,12 @@ type AuthPort interface {
 	Me(ctx context.Context, userID int64) (domain.User, error)
 }
 
-// CategoryPort อ่านหมวดหมู่ (เพิ่มในคลิป 5.2)
+// CategoryPort อ่านหมวดหมู่
 type CategoryPort interface {
 	ListCategories(ctx context.Context) ([]domain.Category, error)
 }
 
-// ProductPort อ่านและเพิ่มสินค้า (เพิ่มในคลิป 5.3–5.4 และ 5.9)
+// ProductPort อ่านและเพิ่มสินค้า
 type ProductPort interface {
 	ListProducts(ctx context.Context, f domain.ProductFilter) ([]domain.Product, int, error)
 	ListFeaturedProducts(ctx context.Context) ([]domain.Product, error)
@@ -38,7 +37,7 @@ type ProductPort interface {
 	CreateProduct(ctx context.Context, p domain.Product) (domain.Product, error)
 }
 
-// CartPort อ่านและแก้ตะกร้าของคนที่ login อยู่ (เพิ่มในคลิป 5.5–5.6)
+// CartPort อ่านและแก้ตะกร้าของคนที่ login อยู่
 type CartPort interface {
 	GetCart(ctx context.Context, userID int64) (domain.Cart, error)
 	AddToCart(ctx context.Context, userID, productID int64, quantity int) (domain.Cart, error)
@@ -55,7 +54,7 @@ type OrderPort interface {
 	UpdateOrderStatus(ctx context.Context, orderID int64, status string) (domain.Order, error)
 }
 
-// UploadPort รับรูปไปเก็บแล้วคืน URL (เพิ่มในคลิป 5.10)
+// UploadPort รับรูปไปเก็บแล้วคืน URL
 type UploadPort interface {
 	UploadImage(ctx context.Context, data []byte) (string, error)
 }

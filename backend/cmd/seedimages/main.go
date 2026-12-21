@@ -2,7 +2,7 @@
 //
 //	make db-seed-images  -> go run ./cmd/seedimages
 //
-// แยกจาก make db-migrate เพราะต้องมี bucket และ secret key ก่อน ซึ่งเริ่มใช้ในคลิป 5.10
+// แยกจาก make db-migrate เพราะต้องมี bucket และ secret key ก่อน ซึ่งเริ่มใช้ตอนทำเส้น POST /api/admin/uploads
 // ยังไม่รันคำสั่งนี้ก็เห็นรูปได้ หน้าเว็บจะใช้ไฟล์ใน frontend/public/images/products
 package main
 

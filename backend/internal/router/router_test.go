@@ -214,7 +214,7 @@ func TestRegisterHidesPasswordHash(t *testing.T) {
 	}
 }
 
-// คลิป 6.3: preflight ของหน้าเว็บ (ส่ง JSON + token) ต้องผ่าน
+// preflight ของหน้าเว็บ (ส่ง JSON + token) ต้องผ่าน
 func TestPreflightAllowsJSONAndToken(t *testing.T) {
 	req := httptest.NewRequest("OPTIONS", "/api/cart/items/1", nil)
 	req.Header.Set("Origin", "http://localhost:3000")

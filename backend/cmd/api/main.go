@@ -85,7 +85,7 @@ func run() error {
 	app.Use(router.CORS(cfg.FrontendOrigin))
 	routerLayer.Mount(app)
 
-	// graceful shutdown (คลิป 7.3): goroutine นี้รอสัญญาณ SIGINT (Ctrl+C) หรือ SIGTERM
+	// graceful shutdown: goroutine นี้รอสัญญาณ SIGINT (Ctrl+C) หรือ SIGTERM
 	// (Vercel / docker stop) แล้วหยุดรับ request ใหม่ ให้ request ที่ค้างอยู่ทำจนเสร็จ
 	// แต่รอไม่เกิน shutdownTimeout เพราะถ้าช้ากว่าที่ระบบรอ (docker stop 10 วินาที,
 	// Vercel ราว 30 วินาที) จะโดน SIGKILL ซึ่งดักไม่ได้ request ที่ค้างจะขาดกลางทาง

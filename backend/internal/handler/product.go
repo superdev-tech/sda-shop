@@ -72,7 +72,7 @@ func (a *Adapter) ListFeaturedProducts(c *fiber.Ctx) error {
 }
 
 // GetProduct GET /api/products/:product_slug → 200 {"data": product}
-// ไม่มี slug นี้ → 400 เพราะ 404 สงวนไว้ให้ "ไม่มีเส้น API นี้" เท่านั้น (คลิป 3.8)
+// ไม่มี slug นี้ → 400 เพราะ 404 สงวนไว้ให้ "ไม่มีเส้น API นี้" เท่านั้น
 func (a *Adapter) GetProduct(c *fiber.Ctx) error {
 	product, err := a.ports.ServiceLayer.GetProductBySlug(c.UserContext(), c.Params("product_slug"))
 	switch {
