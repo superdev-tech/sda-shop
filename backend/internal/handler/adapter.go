@@ -8,7 +8,7 @@ import (
 
 // ---- ตัวต่อเลโก้ของชั้น handler ----
 // ทุกชั้นเขียนไฟล์นี้แบบเดียวกัน: port → Ports → Adapter → New
-// ส่วนตุ่ม (public method) แยกไว้ตามเรื่องในไฟล์ health.go, auth.go, order.go
+// ส่วนตุ่ม (public method) แยกไว้เรื่องละไฟล์ เช่น health.go, auth.go
 
 // 1. port: สิ่งที่ handler ต้องใช้จากชั้น service แยกเป็นเรื่อง ๆ
 
@@ -29,7 +29,7 @@ type OrderPort interface {
 	ListAllOrders(ctx context.Context) ([]domain.AdminOrder, error)
 }
 
-// ServicePort รวมสามเรื่องที่ service ทำให้ได้ไว้ในร่องเดียว
+// ServicePort รวมทุกเรื่องที่ service ทำให้ได้ไว้ในร่องเดียว
 type ServicePort interface {
 	HealthPort
 	AuthPort

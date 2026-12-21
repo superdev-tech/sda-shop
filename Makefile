@@ -14,7 +14,7 @@ help:
 	@echo dev-be     - รันเฉพาะ backend Go ที่ http://localhost:8080
 	@echo db-migrate - สร้างตารางในฐานข้อมูล แล้วใส่ข้อมูลตัวอย่าง
 	@echo db-seed    - ใส่ข้อมูลตัวอย่างซ้ำ รันกี่ครั้งก็ได้
-	@echo db-seed-images - เอารูปสินค้าตัวอย่างขึ้น Supabase Storage ใช้ตั้งแต่คลิป 5.10
+	@echo db-seed-images - เอารูปสินค้าตัวอย่างขึ้น Supabase Storage ใช้ตอนทำเส้นอัปโหลดรูป โมดูล 5
 	@echo test       - รัน test ของ backend
 	@echo fmt        - จัดรูปแบบโค้ด Go
 

@@ -8,7 +8,7 @@ import (
 
 // ---- ตัวต่อเลโก้ของชั้น service ----
 // ทุกชั้นเขียนไฟล์นี้แบบเดียวกัน: port → Ports → Adapter → New
-// ส่วนตุ่ม (public method) แยกไว้ตามเรื่องในไฟล์ health.go, auth.go, order.go
+// ส่วนตุ่ม (public method) แยกไว้เรื่องละไฟล์ เช่น health.go, auth.go
 
 // 1. port: สิ่งที่ service ต้องใช้จากข้างนอก แยกเป็นเรื่อง ๆ
 // service เป็นคนเรียก จึงเป็นคนกำหนดหน้าตาของ port (ไม่ใช่ storage)
@@ -35,7 +35,7 @@ type TokenPort interface {
 	Issue(userID int64, role string) (string, error)
 }
 
-// StoragePort รวมสามเรื่องที่ storage ทำให้ได้ไว้ในร่องเดียว
+// StoragePort รวมทุกเรื่องที่ storage ทำให้ได้ไว้ในร่องเดียว
 type StoragePort interface {
 	SettingPort
 	UserPort
