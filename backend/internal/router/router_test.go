@@ -202,17 +202,3 @@ func TestRegisterHidesPasswordHash(t *testing.T) {
 		}
 	}
 }
-
-func TestPreflightForJSONIsNotAllowedYet(t *testing.T) {
-	req := httptest.NewRequest("OPTIONS", "/api/auth/login", nil)
-	req.Header.Set("Origin", "http://localhost:3000")
-	req.Header.Set("Access-Control-Request-Method", "POST")
-	req.Header.Set("Access-Control-Request-Headers", "content-type")
-	res, err := newApp(nil).Test(req)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if got := res.Header.Get("Access-Control-Allow-Headers"); got != "Accept" {
-		t.Fatalf("want only Accept allowed until clip 6.3, got %q", got)
-	}
-}

@@ -15,7 +15,7 @@ import (
 // ตั้งค่าแบบแคบไว้ก่อน: อนุญาตเฉพาะ GET/HEAD และ header Accept
 // request ที่ส่ง JSON (Content-Type: application/json), มี Authorization
 // หรือใช้ PATCH/DELETE จะติด CORS preflight ในเบราว์เซอร์
-// ซึ่งเราจะมาแก้กันในโมดูล 6 (ตอนต่อหน้าเว็บจริง)
+// ซึ่งเราจะมาแก้กันตอนทำเส้นตะกร้าในโมดูล 5 (ตอน login จากหน้าเว็บ)
 func CORS(frontendOrigin string) fiber.Handler {
 	return cors.New(cors.Config{
 		AllowOrigins: frontendOrigin,
